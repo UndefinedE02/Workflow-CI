@@ -1,0 +1,38 @@
+name: MLflow CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  mlflow-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install MLflow
+        run: |
+          pip install mlflow
+
+      - name: Run MLflow Project
+        run: |
+          cd MLProject
+          mlflow run . --env-manager=local
+
+      - name: Check MLflow Run Results
+        run: |
+          echo "=== Checking MLflow latest run ==="
+          RUN_ID=$(mlflow runs list --experiment-id 0 --max-results 1 --order-by "attributes.start_time DESC" | awk 'NR==2 {print $1}')
+          echo "Latest Run ID: $RUN_ID"
+
+          # Tampilkan metrics
+          mlflow run results $RUN_ID || true

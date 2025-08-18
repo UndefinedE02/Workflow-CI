@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/ejaad/OneDrive/Desktop/MlOps/workflow_CI/MLProject/mlruns/129510359068152962/models/m-98f8cc21ca6f414ba81c2826d27b98ea/artifacts
+creation_timestamp: 1755425920796
+experiment_id: '129510359068152962'
+last_updated_timestamp: 1755426001983
+model_id: m-98f8cc21ca6f414ba81c2826d27b98ea
+model_type: null
+name: model
+source_run_id: 46cfbc68fd204b56a55a49ff669a163f
+status: 2
+status_message: null
