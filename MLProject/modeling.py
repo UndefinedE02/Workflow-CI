@@ -17,7 +17,7 @@ mlflow.set_experiment("diabetes_predictionV3")
 mlflow.sklearn.autolog()
 
 # Load dan preprocessing data langsung dari fungsi
-X_train, X_test, y_train, y_test, scaler = preprocess_diabetes_data("dataset/diabetes_preprocessed.csv")
+X_train, X_test, y_train, y_test, scaler = preprocess_diabetes_data("diabetes_preprocessed.csv")
 
 # Mulai MLflow logging
 with mlflow.start_run():
