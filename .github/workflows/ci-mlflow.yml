@@ -24,10 +24,11 @@ jobs:
         run: |
           pip install mlflow
 
-      - name: Run MLflow Project
+      - name: Run modeling
         run: |
           cd MLProject
-          mlflow run . --entry-point main --env-manager=local
+          python modeling.py --data_path diabetes_preprocessed.csv
+
 
 
       - name: Check MLflow Run Results
