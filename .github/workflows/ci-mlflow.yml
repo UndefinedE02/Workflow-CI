@@ -1,12 +1,11 @@
 name: MLflow CI
 
 on:
-  workflow_dispatch:
+  workflow_dispatch:   
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-
 
 jobs:
   mlflow-ci:
@@ -28,7 +27,7 @@ jobs:
       - name: Run MLflow Project
         run: |
           cd MLProject
-          mlflow run . --env-manager=local
+          mlflow run . --entry-point main
 
       - name: Check MLflow Run Results
         run: |
